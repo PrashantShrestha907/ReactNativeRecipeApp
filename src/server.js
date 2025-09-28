@@ -3,9 +3,13 @@ import "dotenv/config";
 import { db } from "./config/db.js";
 import { favTable } from "./database/schema.js";
 import { and, eq } from "drizzle-orm";
+import job from "./config/cron.js";
+
 
 const app = express();
 const port = process.env.PORT;
+if(process.env.NODE_ENV === "production") job.start()
+job.start()
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
